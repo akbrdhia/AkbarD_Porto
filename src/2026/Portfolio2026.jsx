@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import MainLayout from './layout/MainLayout';
 import Hero from './features/hero/Hero';
-import GalleryGrid from './features/gallery/GalleryGrid';
+import MosaicGrid from './features/mosaic/MosaicGrid';
 import ProjectDetail from './features/projects/ProjectDetail';
 import AboutPage from './features/about/AboutPage';
 import ProjectsPage from './features/projects/ProjectsPage';
@@ -17,7 +17,7 @@ const Portfolio2026 = () => {
         <Route path="/" element={
           <>
             <Hero />
-            <GalleryGrid />
+            <MosaicGrid />
           </>
         } />
         <Route path="about" element={<AboutPage onOpenContact={() => setIsContactOpen(true)} />} />

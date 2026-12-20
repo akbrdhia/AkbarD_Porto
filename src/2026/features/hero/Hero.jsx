@@ -41,7 +41,7 @@ const Hero = () => {
   return (
     <section 
       ref={containerRef}
-      className="relative overflow-hidden pt-[10vh] min-h-[80vh] bg-black text-white font-['Sora',sans-serif]"
+      className="relative overflow-hidden pt-[10vh] bg-black text-white font-['Sora',sans-serif]"
     >
       {/* Background Layer (Title) */}
       <div 

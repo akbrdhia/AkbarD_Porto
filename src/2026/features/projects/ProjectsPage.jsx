@@ -1,7 +1,8 @@
 import { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { PROJECTS } from '../../../constants/projects';
+import ProjectMedia from './ProjectMedia';
 
 const categories = ['All', 'Web', 'Android', 'Backend', 'AI', 'Tools'];
 
@@ -66,7 +67,7 @@ const ProjectsPage = () => {
           <div className='columns-1 md:columns-2 gap-5 md:gap-6'>
             <AnimatePresence mode='popLayout'>
               {filtered.map((project, i) => (
-                <motion.div
+                <Motion.div
                   key={project.id}
                   layout
                   initial={{ y: 40, opacity: 0 }}
@@ -78,13 +79,11 @@ const ProjectsPage = () => {
                   <Link
                     to={`/2026/project/${project.id}`}
                     viewTransition
-                    className='group relative block overflow-hidden bg-black border border-white/10'
+                    className='group relative block min-h-64 overflow-hidden bg-black border border-white/10'
                   >
-                    <img
-                      src={project.preview}
-                      alt={project.name}
-                      onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/600x400/1a1a1a/666666?text=unavailable' }}
-                      className='w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.03]'
+                    <ProjectMedia
+                      project={project}
+                      imgClassName='h-auto transition-transform duration-700 ease-out group-hover:scale-[1.03]'
                     />
 
                     <div className='absolute inset-0 bg-black/45 group-hover:bg-black/20 transition-colors duration-500' />
@@ -101,7 +100,7 @@ const ProjectsPage = () => {
                       </p>
                     </div>
                   </Link>
-                </motion.div>
+                </Motion.div>
               ))}
             </AnimatePresence>
           </div>

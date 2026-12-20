@@ -1,7 +1,7 @@
 import AboutHero from './AboutHero';
 import AboutJourney from './AboutJourney';
 import AboutSkills from './AboutSkills';
-import AboutIdentity from './AboutIdentity';
+import AboutExperience from './AboutExperience';
 
 const AboutPage = ({ onOpenContact }) => {
   return (
@@ -9,7 +9,7 @@ const AboutPage = ({ onOpenContact }) => {
       <AboutHero />
       <AboutJourney />
       <AboutSkills />
-      <AboutIdentity onOpenContact={onOpenContact} />
+      <AboutExperience onOpenContact={onOpenContact} />
     </div>
   );
 };
