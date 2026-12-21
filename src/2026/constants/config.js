@@ -136,7 +136,7 @@ export const CONFIG_2026 = {
     {
       year: '2025',
       company: 'Kementerian Koperasi',
-      role: 'Fullstack Developer',
+      role: 'Intern Fullstack Developer',
       tech: 'Laravel, React, SQLServer, MySQL, Docker',
       link: 'https://kop.go.id',
       logo: '/companies/kemenkop.webp',
