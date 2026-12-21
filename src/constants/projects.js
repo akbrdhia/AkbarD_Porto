@@ -15,6 +15,28 @@ export const PROJECTS = [
     accentColor: "#4A7EF5",
     preview: "/projects/odsform.webp",
     link: "odsform.kop.go.id",
+    caseStudy: {
+      tagline: "A fail-safe form builder that closed cooperative data gaps for a national ministry program.",
+      problem:
+        "Cooperative profile data was collected through fragmented channels — submissions arrived out of structure, staff re-keyed them into ODS Mandiri by hand, and records went stale between updates. The ministry needed one structured intake channel that stayed in sync in real time.",
+      contribution: [
+        "Designed the dynamic form-builder schema: field types, validation rules, and conditional sections",
+        "Built the React form runtime with fail-safe submission handling so no entry is silently lost",
+        "Integrated Laravel APIs with ODS Mandiri for real-time cooperative profile tracking",
+      ],
+      process: [
+        { title: "Mapping the data gap", body: "Traced how cooperative data actually moved between field offices and the central system, and pinpointed where records were dropped or duplicated.", image: null },
+        { title: "Building fail-safe forms", body: "Shaped the builder around validation-first design: every field declares its rules up front, and submissions survive interruptions instead of vanishing.", image: null },
+        { title: "Syncing with ODS Mandiri", body: "Connected the intake layer to the national system so profiles update as they are submitted — not at end-of-day batch jobs.", image: null },
+      ],
+      metrics: [
+        { value: "Real-time", label: "cooperative profile sync" },
+        { value: "Zero", label: "manual re-keying between systems" },
+        { value: "Fail-safe", label: "submission recovery" },
+      ],
+      learnings:
+        "Working inside a government ecosystem taught me that reliability features — drafts, retries, strict validation — matter more to users than feature count.",
+    },
   },
   {
     id: "manager-usaha-v2",
@@ -32,6 +54,29 @@ export const PROJECTS = [
     accentColor: "#4693C3",
     preview: "/projects/manager-usahav2.webp",
     link: "https://github.com/akbrdhia/Manager_Usaha",
+    caseStudy: {
+      tagline: "Stock and finance automation for small business owners, powered by on-device machine learning.",
+      problem:
+        "Small business owners tracked inventory and cash flow by hand — if they tracked at all. Existing tools demanded heavy manual entry, so they were abandoned within weeks, leaving owners blind to their own stock and financial health.",
+      contribution: [
+        "Built the Android app end-to-end in Kotlin",
+        "Implemented on-device ML classification so items are recognized instead of typed",
+        "Designed the Laravel backend that turns raw records into readable business metrics",
+        "Shaped minimal-entry UX flows around how owners actually work during busy hours",
+      ],
+      process: [
+        { title: "Understanding the owner's day", body: "Interviewed how small merchants record sales between customers, then designed the app so recording takes seconds, not minutes.", image: null },
+        { title: "Automating entry with on-device ML", body: "Moved item classification onto the device with ML Kit — faster, private, and usable even on unstable connections.", image: null },
+        { title: "Turning records into health metrics", body: "Aggregated daily entries into stock levels and financial indicators owners can act on, not just spreadsheets.", image: null },
+      ],
+      metrics: [
+        { value: "On-device", label: "ML item classification" },
+        { value: "Seconds", label: "to record a transaction" },
+        { value: "Real-time", label: "stock & financial visibility" },
+      ],
+      learnings:
+        "Shipping V2 taught me scope discipline: cutting features so the core loop — record, see insight — stays effortless.",
+    },
   },
   {
     id: "cogito",
@@ -47,8 +92,32 @@ export const PROJECTS = [
     tech: ["Express", "PostgreSQL", "Kotlin", "Qwen"],
     status: "BETA",
     accentColor: "#AED581",
-    preview: "/assets/projects/cogito.jpg",
+    preview: "/projects/cogito-unavailable-placeholder.webp",
+    unavailable: true,
     link: "https://github.com/LazyPota/Cogito/tree/main",
+    caseStudy: {
+      tagline: "An AI sparring partner that generates live counter-arguments while you debate.",
+      problem:
+        "Debaters mostly practice against themselves. Finding a willing, prepared opponent is hard — and feedback after the fact doesn't train the reflex you need mid-debate.",
+      contribution: [
+        "Built the Android client in Kotlin under hackathon time pressure",
+        "Designed the real-time argument pipeline: Express service calling Qwen for counter-argument generation",
+        "Modeled topics, sessions, and argument history in PostgreSQL",
+        "Coordinated mobile-backend contracts with teammates across the stack",
+      ],
+      process: [
+        { title: "Scoping ruthlessly", body: "Hackathon rules forced one decision early: one great interaction — hear a claim, get a counter — over a dozen half-built features.", image: null },
+        { title: "Streaming counter-arguments", body: "Chained prompt construction to Qwen so responses arrive fast enough to feel like an actual opponent thinking.", image: null },
+        { title: "Debate-ready Android UX", body: "Turn-taking, session history, and topic exploration in Kotlin — built to be used standing up, mid-argument.", image: null },
+      ],
+      metrics: [
+        { value: "Real-time", label: "counter-argument generation" },
+        { value: "Multi-perspective", label: "angles per topic" },
+        { value: "Beta", label: "kept alive after the hackathon" },
+      ],
+      learnings:
+        "The hackathon taught me that narrowing scope is a feature decision, not a compromise.",
+    },
   },
   {
     id: "ods-mandiri",
@@ -66,6 +135,28 @@ export const PROJECTS = [
     accentColor: "#2E6A7B",
     preview: "/projects/ods-mandiri.webp",
     link: "ods.kop.go.id",
+    caseStudy: {
+      tagline: "The national data backbone for Indonesian cooperatives — reporting, profiles, and legal documentation in one system.",
+      problem:
+        "Cooperative data lived across disconnected regional reports. Annual meeting (RAT) financial reporting and legal documents had no single source of truth, making oversight slow and error-prone at national scale.",
+      contribution: [
+        "Engineered core frontend modules: RAT financial reporting, member profiles, and legal documentation",
+        "Translated complex government workflows into usable React interfaces",
+        "Aligned frontend contracts with the backend team's Laravel APIs",
+      ],
+      process: [
+        { title: "Taming legacy workflows", body: "Studied how RAT reports were compiled before the system existed, then rebuilt those steps as guided digital flows.", image: null },
+        { title: "Componentizing government forms", body: "Broke dense administrative forms into reusable components so every module behaves consistently.", image: null },
+        { title: "Shipping to every cooperative", body: "Hardened the interface for first-time users across regions — clarity over cleverness at national scale.", image: null },
+      ],
+      metrics: [
+        { value: "National", label: "scale of cooperative data served" },
+        { value: "One", label: "source of truth for RAT reporting" },
+        { value: "Centralized", label: "legal document management" },
+      ],
+      learnings:
+        "At national scale, boring reliability and clear information hierarchy beat flashy interaction every time.",
+    },
   },
   {
     id: "yamlens",
@@ -83,6 +174,29 @@ export const PROJECTS = [
     accentColor: "#2496ED",
     preview: "/projects/yamlens.webp",
     link: "yamlens.akbardhia.me",
+    caseStudy: {
+      tagline: "See your Docker Compose stack as an interactive architecture diagram before you ship it.",
+      problem:
+        "Compose files describe architecture as text. Service dependencies hide in YAML indentation, and mistakes only surface at runtime — long after review could have caught them.",
+      contribution: [
+        "Built the entire product solo: React Flow canvas with Dagre auto-layout graph engine",
+        "Implemented a CodeMirror editor with syntax highlighting, undo/redo history, and smart search",
+        "Wired a Zustand state layer keeping text editor and diagram bidirectionally in sync",
+        "Mapped service images to brand icons for instant visual recognition",
+      ],
+      process: [
+        { title: "From YAML to graph", body: "Parsed compose files into a service dependency model, then laid it out automatically with Dagre so any valid file becomes a readable diagram.", image: null },
+        { title: "Bidirectional editing", body: "Made edits in either direction propagate cleanly — change YAML, the diagram moves; trace a node, the source highlights.", image: null },
+        { title: "Details that make it feel alive", body: "Interactive tracing, rich node details, and keyboard-first editing turned a viewer into a daily tool.", image: null },
+      ],
+      metrics: [
+        { value: "Auto", label: "layout via Dagre" },
+        { value: "Zero-config", label: "paste a compose file and go" },
+        { value: "Full", label: "undo/redo editor history" },
+      ],
+      learnings:
+        "The hard part wasn't rendering graphs — it was keeping two mental models, text and diagram, perfectly in sync.",
+    },
   },
   {
     id: "download-organizer",
@@ -100,6 +214,29 @@ export const PROJECTS = [
     accentColor: "#4ADE80",
     preview: "/projects/download-organizer.webp",
     link: "https://github.com/akbrdhia/script-download-organizer",
+    caseStudy: {
+      tagline: "A CLI that keeps your Downloads folder clean — sorting, deduplicating, and archiving automatically.",
+      problem:
+        "Downloads folders rot into thousands of mixed files. Existing cleaners are all-or-nothing or opaque about what they'll delete, so people don't trust them with their own files.",
+      contribution: [
+        "Designed the cross-platform CLI core in Python with Bash and PowerShell entry points",
+        "Built MD5-hash-based duplicate detection that never guesses",
+        "Made undo a first-class operation so every action is reversible",
+        "Added storage insights and an archiver for old files",
+      ],
+      process: [
+        { title: "Trust first, automation second", body: "Every flow starts from preview-then-act: the tool shows what it will do before touching a single file.", image: null },
+        { title: "Duplicate hunting with MD5", body: "Exact-content hashing finds true duplicates instead of name matches, so nothing unique is ever flagged wrongly.", image: null },
+        { title: "Undo as a feature", body: "Operations are logged and reversible — cleaning your folder should never be a leap of faith.", image: null },
+      ],
+      metrics: [
+        { value: "Reversible", label: "every action has undo" },
+        { value: "Cross-platform", label: "Windows · macOS · Linux" },
+        { value: "MD5-exact", label: "duplicate detection" },
+      ],
+      learnings:
+        "For tools people run on their own files, reversibility isn't a feature — it's the price of trust.",
+    },
   },
   {
     id: "itsupport",
@@ -117,6 +254,29 @@ export const PROJECTS = [
     accentColor: "#0EA5E9",
     preview: "/projects/itsupport.webp",
     link: "",
+    caseStudy: {
+      tagline: "A helpdesk ticketing frontend where support conversations stay organized and instant.",
+      problem:
+        "Support teams lose track of tickets across chats and email threads. They need one place where status, history, and conversation are visible at a glance — without page reloads killing momentum.",
+      contribution: [
+        "Architected the frontend with JWT auth, protected routes, and a sidebar app shell",
+        "Implemented ticket CRUD with TanStack Query caching for instant reads",
+        "Built Zod-validated forms through React Hook Form",
+        "Wired a real-time comment system on top of React Router + Zustand state",
+      ],
+      process: [
+        { title: "Auth you can trust", body: "Route-level guards and token handling designed before any feature screen, so protected data stays protected.", image: null },
+        { title: "Tickets as first-class state", body: "Cache invalidation tuned around the ticket lifecycle — lists update the moment a ticket changes.", image: null },
+        { title: "Comments in real time", body: "Conversation threads update live, keeping agents and users in one continuous thread instead of refresh roulette.", image: null },
+      ],
+      metrics: [
+        { value: "Type-safe", label: "forms validated with Zod" },
+        { value: "Instant", label: "cached ticket reads via TanStack Query" },
+        { value: "Protected", label: "route-level auth guards" },
+      ],
+      learnings:
+        "Building alone end-to-end showed me how much architecture choices — cache invalidation, form state — shape perceived speed.",
+    },
   },
   {
     id: "solera",
@@ -134,5 +294,70 @@ export const PROJECTS = [
     accentColor: "#00C950",
     preview: "/projects/solera.webp",
     link: "solera.id",
+    caseStudy: {
+      tagline: "A school super-app joining payments, marketplace, and community in one closed-loop ecosystem.",
+      problem:
+        "School communities juggle separate apps for payments, buying and selling, and events. Money leaves the community, nothing connects, and schools have no single platform of their own.",
+      contribution: [
+        "Built full stack: Next.js frontend on Express services with Prisma and MySQL",
+        "Integrated Midtrans, Xendit, and Tripay behind one SLRT wallet abstraction",
+        "Modeled the marketplace and community engagement features end-to-end",
+        "Containerized deployment with Docker",
+      ],
+      process: [
+        { title: "Designing the closed loop", body: "Money stays inside the school community: top-ups, purchases, and payouts all flow through one wallet.", image: null },
+        { title: "One wallet, many gateways", body: "Abstracted three payment providers behind a single interface so transactions work regardless of gateway availability.", image: null },
+        { title: "Marketplace + community", body: "Layered buying/selling and engagement features on top of the payment rails instead of bolting payments onto them later.", image: null },
+      ],
+      metrics: [
+        { value: "3-in-1", label: "payments · marketplace · community" },
+        { value: "Multi-gateway", label: "Midtrans · Xendit · Tripay" },
+        { value: "Closed-loop", label: "school-scoped fintech wallet" },
+      ],
+      learnings:
+        "Fintech features force you to design for failure first — idempotency and clear states matter more than flow elegance.",
+    },
+  },
+  {
+    id: "siap-pbj",
+    name: "SIAP PBJ",
+    fullName: "SIAP PBJ — Sistem Informasi Administrasi dan Proses Pengadaan Barang/Jasa",
+    brand: "Kementerian Koperasi Republik Indonesia",
+    ledBy: "Akbar Dhia",
+    roles: "Full Stack Development",
+    year: "2026",
+    description: "Procurement preparation system for Kementerian Koperasi RI — end-to-end package workflow, document authoring with versioning, review and disposition, TTE signing, and SPSE-ready handover.",
+    location: "Jakarta, Indonesia",
+    category: ["Web", "Backend"],
+    tech: ["React", "TypeScript", "Tailwind CSS", "Laravel", "PostgreSQL", "Docker", "TipTap"],
+    status: "HANDOVER",
+    accentColor: "#E2111A",
+    preview: "/projects/siap-pbj-nda-placeholder.webp",
+    nda: true,
+    link: "",
+    caseStudy: {
+      tagline: "A procurement preparation system for the Ministry of Cooperatives — from PPK package to SPSE-ready handover.",
+      problem:
+        "Procurement preparation at the Ministry of Cooperatives ran through layered reviews, separate files, and chat threads. Package status was easy to lose, revisions had no single history, and signing lived outside the workflow.",
+      contribution: [
+        "Built the full-stack platform: React 19 + TypeScript frontend on a Laravel 13 API with PostgreSQL 15",
+        "Modeled the end-to-end procurement workflow: PPK submission, Karo review, Kabag/UKPBJ disposition, POKJA/PP review, method selection, and completion",
+        "Built the TipTap document workspace with DOCX/XLSX templates, PDF preview, versioning, revision history, and TTE signing",
+        "Implemented OTP/Sanctum auth, role requests with expiry, notifications, audit logs, and private authenticated document storage",
+        "Closed handover with deployment docs, user guides, and end-to-end verification",
+      ],
+      process: [
+        { title: "Mapping the handover chain", body: "Mapped every role and package transition — draft, submitted, reviews, disposition, document checks, method, finished — before building screens.", image: null },
+        { title: "Documents as versioned artifacts", body: "Documents live in one editor, export through templates, preview as PDF, and keep version history so revisions and signatures stay traceable.", image: null },
+        { title: "Shipping with proof", body: "Finished with end-to-end verification, Docker deployment, and handover documentation — government software is done when the next team can run it.", image: null },
+      ],
+      metrics: [
+        { value: "Versioned", label: "document history & TTE signing" },
+        { value: "5 roles", label: "one procurement workflow" },
+        { value: "Private", label: "authenticated document storage" },
+      ],
+      learnings:
+        "In regulated government workflows, traceability beats novelty: clear states, strict permissions, and reliable document versions make the system trustworthy.",
+    },
   },
 ];
