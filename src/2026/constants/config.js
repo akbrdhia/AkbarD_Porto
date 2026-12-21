@@ -92,7 +92,7 @@ export const CONFIG_2026 = {
       ],
     },
     {
-      year: '2026',
+      year: '2026 — Present',
       company: 'Nirmana Studio',
       role: 'Founder, Software Engineer',
       tech: 'Next.js, NestJS, Drizzle, PostgreSQL, Docker',
@@ -136,7 +136,7 @@ export const CONFIG_2026 = {
     {
       year: '2025',
       company: 'Kementerian Koperasi',
-      role: 'Intern Mobile Developer',
+      role: 'Fullstack Developer',
       tech: 'Laravel, React, SQLServer, MySQL, Docker',
       link: 'https://kop.go.id',
       logo: '/companies/kemenkop.webp',
