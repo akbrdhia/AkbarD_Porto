@@ -204,7 +204,7 @@ const AboutExperience = ({ onOpenContact }) => {
   return (
     <section
       aria-labelledby="experience-heading"
-      className="relative overflow-hidden bg-black px-6 py-20 font-['Sora',sans-serif] text-white md:px-12 md:py-28 lg:px-16 lg:py-32"
+      className="relative overflow-x-clip bg-black px-6 py-20 font-['Sora',sans-serif] text-white md:px-12 md:py-28 lg:px-16 lg:py-32"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {experiences.map((item, index) => (

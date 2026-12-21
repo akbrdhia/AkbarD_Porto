@@ -86,8 +86,9 @@ export const CONFIG_2026 = {
       logo: '/companies/peepl.png',
       tint: ['#199DD9', '#17A0E7'],
       items: [
-        'Building AI-powered workforce assessment and learning products',
-        'Working on workforce solutions for enterprises and government',
+        'Building full-stack features across Nucleus and Peepl’s internal assessment platform',
+        'Working across a Go microservices architecture to ship product features and integrate service APIs',
+        'Automated assessment report generation, turning results into ready-to-share reports',
       ],
     },
     {
@@ -100,8 +101,8 @@ export const CONFIG_2026 = {
       tint: ['#151922', '#5E7191'],
       items: [
         'Founded a Bogor-based software house building web apps, mobile apps, and business systems',
-        'Shipped the bilingual nirmana.me site, inquiry admin, and NestJS API',
-        'Building Properti — property management platform with leads, units, bookings, payments, and reporting',
+        'Shipped nirmana.me — bilingual site, inquiry admin, and NestJS API',
+        'Building Properti — property management platform covering leads, units, bookings, payments, and reporting',
       ],
     },
     {
@@ -113,9 +114,9 @@ export const CONFIG_2026 = {
       logo: '/companies/kemenkop.webp',
       tint: ['#065164', '#A1B516', '#E7AB15'],
       items: [
-        'Built Siap PBJ — procurement app (Pengadaan Barang/Jasa) supporting ministry operations',
-        'Modeled multi-role procurement flows from request intake through review, disposition, and signing',
-        'Shipped a Laravel + React workspace with document versioning, TTE signing, and audit history',
+        'Built SIAP PBJ — procurement preparation system for Kementerian Koperasi RI',
+        'Modeled a 5-role procurement workflow from request intake and review through disposition and signing',
+        'Shipped a React + Laravel workspace with document versioning, TTE signing, and audit history',
       ],
     },
     {
@@ -127,9 +128,9 @@ export const CONFIG_2026 = {
       logo: '/companies/solera.webp',
       tint: ['#0A5D32', '#F2E917'],
       items: [
-        'Built school ecosystem super-app — closed-loop fintech, marketplace, community platform',
-        'Integrated multiple payment gateways (Midtrans, Xendit, Tripay)',
-        'Built the Next.js + Express + Prisma full stack across wallet, marketplace, and community flows',
+        'Built a school ecosystem super-app — closed-loop wallet, marketplace, and community platform',
+        'Integrated Midtrans, Xendit, and Tripay behind a single payment abstraction',
+        'Shipped full stack on Next.js, Express, Prisma, and Docker in a two-person team',
       ],
     },
     {
@@ -141,9 +142,9 @@ export const CONFIG_2026 = {
       logo: '/companies/kemenkop.webp',
       tint: ['#065164', '#A1B516', '#E7AB15'],
       items: [
-        'Built ODS Form — custom form builder for cooperative profiles',
-        'Worked on ODS Mandiri — national cooperative data system',
-        'Developed internal tools with Laravel',
+        'Built ODS Form — a custom form builder for cooperative profiles',
+        'Owned ODS Form end-to-end: React + Laravel frontend/backend, deployment, and server management',
+        'Built partner and branch management features for ODS Mandiri, the national cooperative data system',
       ],
     },
   ],
