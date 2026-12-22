@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { ImageShimmer } from '../../components/ImageShimmer';
+import { useImageLoading } from '../../components/useImageLoading';
 
 const ProjectMedia = ({
   project,
@@ -8,7 +9,7 @@ const ProjectMedia = ({
   loading = 'lazy',
   sizes,
 }) => {
-  const [failed, setFailed] = useState(false);
+  const { loaded, failed, onLoad, onError } = useImageLoading(project.preview);
 
   if (!project.preview || failed) return null;
 
@@ -16,6 +17,7 @@ const ProjectMedia = ({
 
   return (
     <div className={`relative overflow-hidden bg-[#0b0b0b] ${className}`}>
+      <ImageShimmer loaded={loaded} />
       <img
         src={project.preview}
         alt={
@@ -26,10 +28,14 @@ const ProjectMedia = ({
               : project.fullName
         }
         loading={loading}
+        decoding="async"
         sizes={sizes}
         style={imgStyle}
-        onError={() => setFailed(true)}
-        className={`block w-full object-cover ${imgClassName}`}
+        onLoad={onLoad}
+        onError={onError}
+        className={`block w-full object-cover ${
+          loaded ? 'animate-image-in motion-reduce:animate-none' : 'opacity-0'
+        } ${imgClassName}`}
       />
       {overlayLabel && (
         <div

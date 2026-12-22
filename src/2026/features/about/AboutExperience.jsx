@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { motion as Motion, useReducedMotion } from 'framer-motion';
 import { CONFIG_2026 } from '../../constants/config';
 import { EASINGS } from '../../constants/motion';
+import { ImageShimmer } from '../../components/ImageShimmer';
+import { useImageLoading } from '../../components/useImageLoading';
 
 const normalizeTech = (tech) =>
   Array.isArray(tech) ? tech : tech ? tech.split(', ') : [];
@@ -46,6 +48,32 @@ const sectionAura = (tint) => {
   ].join(', ');
 };
 
+const PreviewLogo = ({ src, isActive, reduceMotion }) => {
+  const { loaded, onLoad, onError } = useImageLoading(src);
+
+  return (
+    <>
+      <ImageShimmer tone="light" loaded={loaded} />
+      <Motion.img
+        src={src}
+        alt=""
+        loading="eager"
+        decoding="async"
+        onLoad={onLoad}
+        onError={onError}
+        animate={{ scale: isActive ? 1 : 1.04 }}
+        transition={{
+          duration: reduceMotion ? 0 : 0.7,
+          ease: EASINGS.premium,
+        }}
+        className={`h-full w-full object-contain ${
+          loaded ? 'animate-image-in motion-reduce:animate-none' : 'opacity-0'
+        }`}
+      />
+    </>
+  );
+};
+
 const PreviewCard = ({ experiences, active, reduceMotion }) => {
   return (
     <div
@@ -71,17 +99,10 @@ const PreviewCard = ({ experiences, active, reduceMotion }) => {
             style={{ background: previewBackdrop(experience.tint) }}
             className="pointer-events-none absolute inset-0 flex items-center justify-center p-3 md:p-6"
           >
-            <Motion.img
+            <PreviewLogo
               src={experience.logo}
-              alt=""
-              loading="eager"
-              decoding="async"
-              animate={{ scale: isActive ? 1 : 1.04 }}
-              transition={{
-                duration: reduceMotion ? 0 : 0.7,
-                ease: EASINGS.premium,
-              }}
-              className="h-full w-full object-contain"
+              isActive={isActive}
+              reduceMotion={reduceMotion}
             />
           </Motion.div>
         );
@@ -90,21 +111,30 @@ const PreviewCard = ({ experiences, active, reduceMotion }) => {
   );
 };
 
-const CompanyThumb = ({ logo, tint }) => (
-  <span
-    aria-hidden="true"
-    style={{ background: previewBackdrop(tint) }}
-    className="flex aspect-[3/2] w-full items-center justify-center p-1.5 select-none lg:hidden"
-  >
-    <img
-      src={logo}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      className="h-full w-full object-contain"
-    />
-  </span>
-);
+const CompanyThumb = ({ logo, tint }) => {
+  const { loaded, onLoad, onError } = useImageLoading(logo);
+
+  return (
+    <span
+      aria-hidden="true"
+      style={{ background: previewBackdrop(tint) }}
+      className="relative flex aspect-[3/2] w-full items-center justify-center p-1.5 select-none lg:hidden"
+    >
+      <ImageShimmer tone="light" loaded={loaded} />
+      <img
+        src={logo}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        onLoad={onLoad}
+        onError={onError}
+        className={`h-full w-full object-contain ${
+          loaded ? 'animate-image-in motion-reduce:animate-none' : 'opacity-0'
+        }`}
+      />
+    </span>
+  );
+};
 
 const ExperienceMeta = ({ experience, reduceMotion }) => {
   const href = normalizeHref(experience.link);

@@ -4,15 +4,12 @@ import { motion as Motion, useReducedMotion } from 'framer-motion';
 import { PROJECTS } from '../../../constants/projects';
 import { EASINGS, DURATIONS } from '../../constants/motion';
 import ProjectMedia from './ProjectMedia';
+import { ImageShimmer } from '../../components/ImageShimmer';
+import { useImageLoading } from '../../components/useImageLoading';
 
 /* Spec rule: broken images degrade to an inline frame, never an external placeholder URL */
 const IMG_FALLBACK =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='%23111111'/%3E%3C/svg%3E";
-
-const handleImgError = (e) => {
-  e.currentTarget.onerror = null;
-  e.currentTarget.src = IMG_FALLBACK;
-};
 
 const Reveal = ({ children, delay = 0, className = '', y = 60 }) => {
   const reduce = useReducedMotion();
@@ -59,9 +56,29 @@ const StickyLabelSection = ({ label, children }) => (
   </section>
 );
 
-const SafeImg = ({ src, alt, className = '', style }) => (
-  <img src={src} alt={alt} onError={handleImgError} loading="lazy" style={style} className={className} />
-);
+const SafeImg = ({ src, alt, className = '', style }) => {
+  const { loaded, failed, onLoad, onError } = useImageLoading(src);
+
+  if (failed) {
+    return <img src={IMG_FALLBACK} alt={alt} loading="lazy" style={style} className={className} />;
+  }
+
+  return (
+    <div className="relative h-full w-full overflow-hidden">
+      <ImageShimmer loaded={loaded} />
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        onLoad={onLoad}
+        onError={onError}
+        style={style}
+        className={`${className} ${loaded ? 'animate-image-in motion-reduce:animate-none' : 'opacity-0'}`}
+      />
+    </div>
+  );
+};
 
 const ProjectDetail = () => {
   const { projectId } = useParams();

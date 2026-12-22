@@ -2,6 +2,8 @@ import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import Mascot from './Mascot';
+import { ImageShimmer } from '../../components/ImageShimmer';
+import { useImageLoading } from '../../components/useImageLoading';
 
 const Hero = () => {
   const containerRef = useRef(null);
@@ -37,6 +39,8 @@ const Hero = () => {
 
   const [isTitleHovered, setIsTitleHovered] = useState(false);
   const [isPortraitHovered, setIsPortraitHovered] = useState(false);
+  const { loaded: portraitLoaded, onLoad: onPortraitLoad, onError: onPortraitError } =
+    useImageLoading('/about-portrait.webp');
 
   return (
     <section 
@@ -117,12 +121,19 @@ const Hero = () => {
             }}
             onMouseEnter={() => setIsPortraitHovered(true)}
             onMouseLeave={() => setIsPortraitHovered(false)}
-            className="inline-block align-middle mx-6 overflow-hidden"
+            className="relative inline-block align-middle mx-6 overflow-hidden h-[1.4em] w-[1.4em] md:h-[1.6em] md:w-[1.6em]"
           >
-            <img 
+            <ImageShimmer loaded={portraitLoaded} />
+            <img
               src="/about-portrait.webp"
-              alt="Portrait" 
-              className="h-[1.4em] md:h-[1.6em] w-auto object-cover"
+              alt="Portrait"
+              loading="eager"
+              decoding="async"
+              onLoad={onPortraitLoad}
+              onError={onPortraitError}
+              className={`h-full w-full object-cover ${
+                portraitLoaded ? 'animate-image-in motion-reduce:animate-none' : 'opacity-0'
+              }`}
             />
           </motion.span>
           gives a damn about how things work and how they look.

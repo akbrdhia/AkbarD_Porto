@@ -1,12 +1,16 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import ShimmerText from './ShimmerText';
+import { ImageShimmer } from '../../components/ImageShimmer';
+import { useImageLoading } from '../../components/useImageLoading';
 
 const AboutHero = () => {
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [150, -150]);
+  const { loaded: portraitLoaded, onLoad: onPortraitLoad, onError: onPortraitError } =
+    useImageLoading('/about-portrait.webp');
 
   return (
     <section ref={ref} className="relative min-h-screen bg-black text-white font-['Sora',sans-serif] overflow-hidden">
@@ -36,14 +40,21 @@ const AboutHero = () => {
               </motion.span>
             </span>
 
-            <div className="hidden md:block absolute top-0 left-[clamp(350px,48vw,850px)] z-[-1] w-[clamp(350px,42vw,650px)]">
+            <div className="relative hidden md:block absolute top-0 left-[clamp(350px,48vw,850px)] z-[-1] w-[clamp(350px,42vw,650px)]">
+              <ImageShimmer loaded={portraitLoaded} />
               <motion.img
                 src="/about-portrait.webp"
                 alt=""
-                initial={reduce ? {} : { opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={reduce ? {} : { scale: 0.95 }}
+                animate={{ scale: 1 }}
                 transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full h-auto block"
+                loading="eager"
+                decoding="async"
+                onLoad={onPortraitLoad}
+                onError={onPortraitError}
+                className={`w-full h-auto block ${
+                  portraitLoaded ? 'animate-image-in motion-reduce:animate-none' : 'invisible'
+                }`}
               />
             </div>
           </span>
@@ -76,12 +87,19 @@ const AboutHero = () => {
           initial={reduce ? {} : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="block md:hidden w-full max-w-[70vw] mx-auto mt-8"
+          className="relative block md:hidden w-full max-w-[70vw] mx-auto mt-8"
         >
+          <ImageShimmer loaded={portraitLoaded} />
           <img
             src="/about-portrait.webp"
             alt=""
-            className="w-full h-auto block"
+            loading="eager"
+            decoding="async"
+            onLoad={onPortraitLoad}
+            onError={onPortraitError}
+            className={`w-full h-auto block ${
+              portraitLoaded ? 'animate-image-in motion-reduce:animate-none' : 'invisible'
+            }`}
           />
         </motion.div>
       </div>
