@@ -1,249 +1,252 @@
 # AkbarD Portfolio
 
 [![React](https://img.shields.io/badge/React-19.x-61DAFB?style=flat&logo=react&logoColor=white)](https://reactjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-7.x-646CFF?style=flat&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-06B6D4?style=flat&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> An interactive developer portfolio website designed to replicate the Android Studio IDE experience. Built with React and styled with the iconic Darcula theme.
+A dual-version personal portfolio for **Akbar Dhia**, Android & Full-Stack Developer.
 
-![Portfolio Preview](https://github.com/user-attachments/assets/4bc5cf73-cba7-494d-ab78-9a73f76b8989)
+- **2026 — Motion Studio** (default): typographic maximalist portfolio with pure black canvas, project case studies, and scroll-driven motion.
+- **2025 — IDE / Web**: two interactive modes, including an Android Studio (Darcula) IDE imitation with a functional terminal and resizable panels.
+
+![Portfolio Preview](public/websitephoto.webp)
+
+## Live Demo
+
+- Website: [akbardhia.me](https://akbardhia.me/)
+
+## Routes
+
+| Route | Description |
+|-------|-------------|
+| `/` | Redirects to `/2026` |
+| `/2026` | Motion Studio homepage: hero + project mosaic |
+| `/2026/about` | About, skills, journey, and experience |
+| `/2026/projects` | All projects with search and category filters |
+| `/2026/project/:projectId` | Project case study |
+| `/2025` | Version 2025 mode selection |
+| `/2025/web` | Classic web mode |
+| `/2025/ide` | Android Studio IDE imitation |
+
+The 2026 contact button opens a contact sheet overlay (not a separate route). `VersionSwitcher` is mounted globally to switch between versions.
 
 ## Features
 
-### **Android Studio Theme**
-- **Authentic Darcula Theme** - Pixel-perfect recreation of Android Studio's dark theme
-- **Syntax Highlighting** - Real Kotlin syntax highlighting with proper color coding
-- **File Tree Navigation** - Interactive sidebar with folder structure
-- **Tab Management** - Multi-tab editor with close functionality (max 5 tabs)
+### 2026 — Motion Studio
 
-### **Interactive Elements**
-- **Auto-typing Animation** - Code files type themselves with smooth animations
-- **Blinking Cursor** - Realistic typing cursor during animations
-- **Drag & Resize Panels** - Resizable sidebar and terminal (just like a real IDE!)
-- **Build Simulation** - Fake Gradle build with realistic output logs
-- **Minimap** - Code minimap with viewport indicator
+- **Typographic hero** — oversized lowercase headline with portrait and location metadata.
+- **Project mosaic** — curated asymmetric project grid on the homepage.
+- **Projects index** — searchable, filterable project list.
+- **Case studies** — problem, role, process, outcome metrics, and learnings per project.
+- **Flexible project media** — images live in `public/projects`; projects can be marked `nda` or `unavailable` to render a synthetic blur placeholder with an overlay instead of private screenshots. Missing media renders nothing rather than a broken frame.
+- **About** — hero, skills constellation, journey, and a scroll-driven experience list where the sticky preview and section aura follow the active company.
+- **Contact sheet** — Formspree-backed contact form with a hold-to-send interaction.
+- **Motion** — Lenis smooth scroll, Framer Motion reveals, GSAP timelines, and animated gradient shimmer while images load.
+- **SEO** — react-helmet-async metadata plus static Open Graph / JSON-LD tags in `index.html`.
 
-### **Terminal Experience**
-- **Functional Terminal** - Working command-line interface
-- **Command History** - Navigate with ↑/↓ arrow keys
-- **Custom Commands** - `help`, `ls`, `cd`, `whoami`, `build`, and more
-- **Easter Eggs** - Hidden surprises (try `matrix` or `coffee`!)
+### 2025 — Web & IDE Modes
 
-### **Professional Touch**
-- **Status Bar** - Shows line/column, encoding, git branch, and build status
-- **Breadcrumb Navigation** - Current file path display
-- **Toast Notifications** - Beautiful notifications for user actions
-- **Loading Screen** - Animated Android Studio splash screen
-- **Mobile Blocker** - Friendly message for mobile users
+- **Mode selection** — choose between Classic Web and IDE Mode.
+- **Android Studio imitation** — Darcula theme, file tree, multi-tab editor, Kotlin syntax highlighting, auto-typing animation, minimap, status bar, breadcrumbs, and toast notifications.
+- **Resizable panels** — drag the sidebar and terminal edges.
+- **Functional terminal** — command history and built-in commands.
+- **Build simulation** — fake Gradle build with realistic output.
+- **Classic web mode** — loading screen, custom cursor, hero, marquee, about, skills, projects, experience, and contact sections.
 
-## Quick Start
+## Tech Stack
+
+- **React 19** + **Vite 7**
+- **React Router 7** (version-prefixed routing)
+- **Tailwind CSS 4** for 2026; CSS-in-JS style objects for 2025
+- **Framer Motion**, **GSAP**, **Lenis** for motion and scroll
+- **Lucide React** for icons
+- **React Helmet Async** for SEO
+- **Formspree** (`@formspree/react`) for the contact form
+- Plain JavaScript / JSX (no TypeScript)
+
+## Getting Started
 
 ### Prerequisites
 
-- Node.js 14+ and npm/yarn
-- Basic knowledge of React
+- Node.js `^20.19.0` or `>=22.12.0` (required by Vite 7)
+- npm
 
 ### Installation
 
-1. **Clone the repository**
 ```bash
-git clone https://github.com/YOUR_USERNAME/android-studio-portfolio.git
-cd android-studio-portfolio
-```
-
-2. **Install dependencies**
-```bash
+git clone https://github.com/akbrdhia/AkbarD_Porto.git
+cd AkbarD_Porto
 npm install
-# or
-yarn install
+cp .env.example .env
 ```
 
-3. **Start development server**
+Set the contact form endpoint in `.env`:
+
+```env
+VITE_FORMSPREE_ID=your_formspree_form_id
+```
+
+`VITE_API_BASE_URL` is present in `.env.example` as a placeholder for API-backed integrations.
+
+### Scripts
+
 ```bash
-npm start
-# or
-yarn start
-```
-
-4. **Open in browser**
-```
-http://localhost:3000
+npm run dev       # Start Vite dev server (default: http://localhost:5173)
+npm run build     # Production build to dist/
+npm run preview   # Preview production build locally
+npm run lint      # Run ESLint
+npm test          # Run terminal command logic tests (Node script)
 ```
 
 ## Project Structure
 
-```
+```text
 src/
-├── constants/
-│   └── portfolioData.js          # Your personal info & content
-├── utils/
-│   ├── highlightSyntax.js        # Kotlin syntax highlighter
-│   └── terminalCommands.js       # Terminal command processor
-├── styles/
-│   └── globalStyles.js           # All CSS styles
-├── context/
-│   └── PortfolioContext.jsx      # State management (Context API)
+├── main.jsx                    # Entry: BrowserRouter + HelmetProvider
+├── App.jsx                     # Top-level router (/2025/*, /2026/*, VersionSwitcher)
+├── index.css                   # Global styles, Tailwind, shimmer keyframes
 ├── components/
-│   ├── LoadingScreen.jsx         # Animated loading screen
-│   ├── MobileBlocker.jsx         # Mobile warning screen
-│   ├── MenuBar.jsx               # Top menu bar
-│   ├── Toolbar.jsx               # Toolbar with build button
-│   ├── Sidebar.jsx               # File tree sidebar
-│   ├── Editor.jsx                # Code editor with animations
-│   ├── Terminal.jsx              # Terminal component
-│   ├── StatusBar.jsx             # Bottom status bar
-│   └── Notifications.jsx         # Toast notifications
-├── App.jsx                       # Main app component
-└── index.js                      # Entry point
+│   └── VersionSwitcher.jsx     # Floating version toggle
+├── constants/
+│   └── projects.js             # Shared project list and case studies
+├── 2025/
+│   ├── pages/                  # ModeSelectionPage, WebModePage, IDEModePage, Portofolio
+│   ├── components/             # IDE components + web/ sections
+│   ├── constants/              # portfolioData.js (PERSONAL_INFO source of truth)
+│   ├── context/                # PortfolioContext.jsx
+│   ├── styles/                 # globalStyles.js
+│   └── utils/                  # terminalCommands.js, highlightSyntax.js + test
+└── 2026/
+    ├── Portfolio2026.jsx       # 2026 router and contact sheet state
+    ├── layout/                 # MainLayout, Navbar, Footer, SmoothScroll, FloatingIsland
+    ├── features/
+    │   ├── hero/               # Hero, Mascot
+    │   ├── mosaic/             # MosaicGrid
+    │   ├── projects/           # ProjectsPage, ProjectDetail, ProjectMedia
+    │   ├── about/              # About hero, skills, journey, experience
+    │   ├── contact/            # ContactSheet
+    │   └── directory/          # DirectorySection
+    ├── components/             # ImageShimmer, useImageLoading
+    └── constants/              # config.js (skills, experience, nav), motion.js
+
+public/
+├── projects/                   # Project preview images (WebP, 16:9)
+├── companies/                  # Company logos for experience
+├── CV_Akbardhia_EN.pdf
+├── robots.txt / sitemap.xml / llms.txt
+└── websitephoto.webp           # Open Graph preview
+
+DESIGN.md                       # 2026 visual and motion guidelines
+PRODUCT.md                      # Product purpose and design principles
+vercel.json                     # SPA rewrite for Vercel
 ```
 
-# Customization
+## Customization
 
-### Update Your Information
+### Personal Information
 
-Edit `src/constants/portfolioData.js`:
+Edit `src/2025/constants/portfolioData.js`. `PERSONAL_INFO` is the source of truth and is also imported by `src/2026/constants/config.js`.
 
-```javascript
-export const PERSONAL_INFO = {
-  name: "Your Name",
-  username: "YourUsername",
-  email: "your.email@example.com",
-  github: "your-github-username",
-  linkedin: "your-linkedin-username",
-  location: "Your City, Your Country",
-  role: "Your Role",
-  bio: "Your bio here..."
-};
-```
+### Projects
 
-### Update Projects
+Edit `src/constants/projects.js`. Each project supports:
 
-In the same file, update the `FILE_CONTENTS` object:
-
-```javascript
-export const FILE_CONTENTS = {
-  'Projects.kt': `
-    // Add your projects here
-    Project(
-      name = "Your Project",
-      description = "Project description",
-      tech = listOf("Tech1", "Tech2"),
-      status = "Live",
-      githubUrl = "https://github.com/username/project",
-      demoUrl = "https://demo.com"
-    )
-  `
+```js
+{
+  id: "ods-form",
+  name: "ODS Form",
+  brand: "KEMENKOP (Ministry Of Cooperatives)",
+  roles: "Full Stack Development",
+  year: "2025",
+  category: ["Web", "Backend"],
+  tech: ["React", "Tailwind", "Laravel"],
+  preview: "/projects/odsform.webp",
+  // optional overlays for non-public projects:
+  // nda: true,
+  // unavailable: true,
+  link: "odsform.kop.go.id",
+  caseStudy: {
+    tagline,
+    problem,
+    contribution: [...],
+    process: [...],
+    metrics: [...],
+    learnings,
+  },
 }
 ```
 
-## 🎮 Terminal Commands
+Add preview images to `public/projects/` (recommended 1200×675 WebP).
+
+### 2026 Content
+
+Edit `src/2026/constants/config.js` for social links, navigation, skills graph, and experience entries. Company logos live in `public/companies/`.
+
+### Design Rules
+
+- `DESIGN.md` — 2026 visual system (pure black canvas, bold typography, motion rules).
+- `PRODUCT.md` — product purpose, audience, and design principles.
+
+## Terminal Commands (2025 IDE Mode)
 
 | Command | Description |
 |---------|-------------|
 | `help` | Show all available commands |
-| `ls` | List all files |
-| `cd <file>` | Open a file (e.g., `cd about`) |
-| `clear` | Clear terminal history |
+| `ls` | List files |
+| `cd <file>` | Open a file (e.g., `cd about`, `cd projects`) |
+| `clear` | Clear terminal and command history |
 | `whoami` | Display user information |
 | `pwd` | Print working directory |
 | `contact` | Show contact information |
-| `projects` | List all projects |
-| `build` | Run fake Gradle build |
-| `matrix` | Easter egg! |
-| `coffee` | Easter egg! |
+| `projects` | List featured projects |
+| `build` | Run the simulated Gradle build |
+| `matrix` | Easter egg |
+| `coffee` | Easter egg |
 
-## Tech Stack
+Use ↑/↓ to navigate command history.
 
-- **React 19** - UI framework
-- **Context API** - State management (no Redux!)
-- **Lucide React** - Beautiful icons
-- **CSS-in-JS** - Dynamic styling
-- **Tailwind CSS** - inline styling
+## Deployment
 
-## Dependencies
+The site is a static Vite SPA deployed on Vercel with an SPA rewrite (`vercel.json`) so version-prefixed routes resolve on refresh.
 
-```json
-{
-  "react": "^19.0.0",
-  "react-dom": "^18.0.0",
-  "lucide-react": "^0.263.1"
-}
+```bash
+npm run build
 ```
 
-# Features Breakdown
+Deploy the generated `dist/` directory, or connect the repository to Vercel with:
 
-### Auto-typing Animation
-- Types at 5ms per character (super fast!)
-- 20ms delay between lines
-- Re-types when tab is closed and reopened
-- Shows full content when switching between existing tabs
-
-### Drag & Resize
-- **Sidebar**: Drag right edge, auto-collapse at <50px
-- **Terminal**: Drag top edge, can maximize to full height
-- Visual indicator (green line) when dragging
-
-### Build System
-- Simulates Gradle build process
-- Shows realistic task output
-- 3-second build duration
-- Updates status bar on completion
-
-## Color Palette (Darcula Theme)
-
-```css
-Background:     #2B2B2B
-Panel:          #3C3F41
-Border:         #232525
-Text:           #A9B7C6
-Accent:         #6A8759 (Green)
-Keywords:       #CC7832 (Orange)
-Strings:        #6A8759 (Green)
-Comments:       #808080 (Gray)
-Functions:      #FFC66D (Yellow)
-```
+- Build command: `npm run build`
+- Output directory: `dist`
+- Environment variable: `VITE_FORMSPREE_ID`
 
 ## Browser Support
 
-- ✅ Chrome/Edge (latest)
-- ✅ Firefox (latest)
-- ✅ Safari (latest)
-- ❌ Mobile (intentionally blocked for desktop experience)
+- Modern evergreen browsers (Chrome, Edge, Firefox, Safari)
+- Desktop and mobile for 2026 and 2025 Web mode
+- 2025 IDE mode intentionally shows a mobile blocker
 
 ## Contributing
 
-Contributions are welcome! Feel free to:
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes
+4. Push and open a Pull Request
 
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+## License
 
-## Acknowledgments
-
-- Inspired by [Android Studio](https://developer.android.com/studio) IDE
-- Icons by [Lucide](https://lucide.dev/)
-- Font: Consolas, Monaco, Courier New
-
-## Screenshots
-
-### Desktop View
-![Desktop](https://via.placeholder.com/800x400/2B2B2B/6A8759?text=Add+Desktop+Screenshot)
-
-### Terminal Commands
-![Terminal](https://via.placeholder.com/800x400/2B2B2B/6A8759?text=Add+Terminal+Screenshot)
-
-### Build Process
-![Build](https://via.placeholder.com/800x400/2B2B2B/6A8759?text=Add+Build+Screenshot)
+[MIT](LICENSE)
 
 ## Links
 
-- **Live Demo**: [https://akbarddev.vercel.app/](https://akbarddev.vercel.app/)
-- **GitHub**: [https://github.com/akbrdhia/AkbarD_Porto/](https://github.com/akbrdhia/AkbarD_Porto/)
+- **Live**: [akbardhia.me](https://akbardhia.me/)
+- **GitHub**: [akbrdhia/AkbarD_Porto](https://github.com/akbrdhia/AkbarD_Porto)
+- **Blog**: [blog.akbardhia.me](https://blog.akbardhia.me)
+- **LinkedIn**: [linkedin.com/in/akbardhia](https://linkedin.com/in/akbardhia)
 
 ## Contact
 
-**Akbar Dhia** - [akbardhia19@gmail.com](mailto:akbardhia19@gmail.com)
+**Akbar Dhia** — [akbardhia19@gmail.com](mailto:akbardhia19@gmail.com)
 
 ---
 
