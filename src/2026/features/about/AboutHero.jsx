@@ -40,7 +40,7 @@ const AboutHero = () => {
               </motion.span>
             </span>
 
-            <div className="relative hidden md:block absolute top-0 left-[clamp(350px,48vw,850px)] z-[-1] w-[clamp(350px,42vw,650px)]">
+            <div className="hidden md:block absolute top-0 left-[clamp(350px,48vw,850px)] z-[-1] w-[clamp(350px,42vw,650px)]">
               <ImageShimmer loaded={portraitLoaded} />
               <motion.img
                 src="/about-portrait.webp"
